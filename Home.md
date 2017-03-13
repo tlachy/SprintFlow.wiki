@@ -27,7 +27,7 @@ SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutori
 
     ```git checkout -b sprint_22```
 
-    _Let's say we have sprint 22._
+    _let's say we have sprint 22._
 
 2. Commit and push all the needed changes for that specific sprint common for all feature branches (like increase the version of Spring lib or so)
      
@@ -42,9 +42,9 @@ SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutori
 4. As a developer create feature branch from #STARTING_COMMIT
 
     ```git checkout -b feature_123 #STARTING_COMMIT```     
-
+    _let's say you implement task 123_
       
-5.  Change the version of project and subprojects/submodules to feature version (let's say you implement task 123)
+5.  Change the version of project and subprojects/submodules to feature version
  
     ```mvn versions:set -DnewVersion=022-123-0-SNAPSHOT versions:commit```     
     ```git commit -a '[version] 022-123-0-SNAPSHOT'```     
