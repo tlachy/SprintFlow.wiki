@@ -93,6 +93,18 @@ Of course one solution is to have one environment per feature branch, but that m
 **If have found out that you have to change your code based on code review comments go the the point 9.**
 
 
+## CONFLICTS
+
+If you hit conflict at point **7.Do rebase on your sprint branch** you should immediately know with what feature branch your are conflicting. You should consult conflict with the owner of the other feature branch and either:
+
+* you, him/her or both of you should change the code so that you want get conflicts and **start from point 6.**
+* join your feature branches into one and start from and **start from point 6.** or maybe create new feature branch named "feature_123_and_124"
+
+### SUMMARY
+
+
+
+
 
 
 
