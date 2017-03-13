@@ -1,0 +1,98 @@
+**SprintFlow** is small-scale git flow (not THE "GitFlow") handling cooperation of teams on the same project during the scrum sprint.
+
+SprintFlow can be used in the GitFlow.
+
+## Why?
+
+Let's suppose you follow well-known [GitFlow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) or [Feature brach workflow](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow) or slightly modified version of either.
+
+These workflows does not provide answers to this question:
+
+1. **what if 2 or more programmers working on the different tasks (maybe in different teams or not) conflict during sprint?**
+2. **Where and How am I going to test feature branches especially run integration tests ?**
+Of course one solution is to have one environment per feature branch, but that might be quite overhead and you will most probably hit conflicts of 2 feature branches when 1 is already merged (which might be too late because changes in already-merged branch might be required)
+
+## SprintFlow solution
+
+
+1. At the begging of the Sprint the sprint_branch is created for each project in your company. (Either you do it from **master** or **develop** branch)
+
+    ```git checkout -b sprint_22```
+
+
+2. Commit and push all the needed changes for that specific sprint common for all feature branches (like increase the version of Spring lib or so)
+     
+3. Change the version of project and subprojects/submodules to sprint version
+
+    ```mvn versions:set -DnewVersion=022-0-SNAPSHOT versions:commit```     
+    ```git commit -m '[version] 022-0-SNAPSHOT'```    
+    ```git push```
+
+    **THIS COMMIT BECOMES STARTING COMMIT FOR THE FEATURE BRANCHES !!!**
+
+4. As a developer create feature branch from #STARTING_COMMIT
+
+    ```git checkout -b feature_123 #STARTING_COMMIT```     
+
+      
+5.  Change the version of project and subprojects/submodules to feature version (let's say you implement task 123)
+ 
+    ```mvn versions:set -DnewVersion=022-123-0-SNAPSHOT versions:commit```     
+    ```git commit -a '[version] 022-123-0-SNAPSHOT'```     
+    ```git push```       
+   
+     
+6. Develop your task, go wild, do whatever you want and once you think you have finished your task, squash it into one simple commit with interactive rebase so in your feature branch you should have 2 commits: one version commit and one implementation commit
+
+    ```git rebase -i #STARTING_COMMIT```    
+    follow the instructions - basically write 'f' at the begginng of the lines you want to squash     
+    ```git push --force```     
+    ```git log```     
+    ```
+    commit abd678b1a67f909c076866b56e145e6b62cda2ed
+
+    Author: Martin Tlachac <tlachy@gmail.com>      
+    Date:   Mon Mar 6 16:48:36 2017 +0100       
+    [JIRA-123] Customer can now login with thought       
+
+    commit dd84b0fdf16b78c34382197eb7e08217230e51d1      
+    Author: Martin Tlachac <tlachy@gmail.com>     
+    Date:   Mon Mar 6 15:49:29 2017 +0100     
+
+    [version] 022-123-0-SNAPSHOT     
+
+    commit 76c3d97bda5a32e919bbcf851155411aed684ee3     
+    Author: Jenkins <jenkins@company.net>     
+    Date:   Thu Mar 2 00:07:19 2017 +0100     
+
+    [version] 022-0-SNAPSHOT
+```
+     
+7. Do rebase on your sprint branch, fast-forward merge your feature branch to sprint branch, remove your version commit and push local sprint branch to remote
+    ```git rebase sprint_22```      
+    ```git checkout sprint_22```     
+    ```git merge --ff-only feature_123```         
+    ```git rebase -i HEAD~3```    
+    write 'd' in front of the "[version] 022-123-0-SNAPSHOT" commit
+    ```git push```
+     
+8. Reset your feature branch
+    ```git reset --hard origin/feature_123```   
+     
+9. Your CI (continuous integration) server should detect the push, build your project from sprint_22 branch, run some code analysis tools, run some junit and integ tests, deploy it and run some end-to-end tests and let you and maybe your manual testers know how it all happend
+    
+10. If you have found out that you have to change your code in feature branch drop your commit from sprint_22 branch and start again from point 6.
+
+    ```git checkout sprint_22```      
+    ```git rebase -i #STARTING_COMMIT```     
+    write 'd' in front of the "feature_123" commit
+    ```git push --force```
+    **GO TO THE POINT 6.**
+      
+11. If all works submit the pull request of **feature_123** into **master/develop**.       
+**If have found out that you have to change your code based on code review comments go the the point 9.**
+
+
+
+
+
