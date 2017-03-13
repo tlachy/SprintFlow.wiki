@@ -19,7 +19,7 @@ SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutori
 
 * if all developers develop in the same branch it leads to chaos (too many pushes, you cannot rewrite history, one task waits for the other when merging, clear separation of tasks missing)
 
-* when suddenly in the middle of sprint developers need hotfix it's not good idea let them cherry-picking the hotfix commit directly into their feature branches
+* when suddenly in the middle of sprint developers need hotfix from release branch it's not good idea let them cherry-picking the hotfix commit directly into their feature branches
 
 * with SprintFlow you can fast-forward merge all the one-commit feature implementation already tested together and achieve one-line history master/develop branch
 
