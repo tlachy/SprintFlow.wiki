@@ -27,6 +27,7 @@ SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutori
 
     ```git checkout -b sprint_22```
 
+    _Let's say we have sprint 22._
 
 2. Commit and push all the needed changes for that specific sprint common for all feature branches (like increase the version of Spring lib or so)
      
