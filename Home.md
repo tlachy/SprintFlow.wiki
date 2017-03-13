@@ -83,7 +83,7 @@ SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutori
     ```git checkout sprint_22```     
     ```git merge --ff-only feature_123```         
     ```git rebase -i HEAD~3```    
-    write 'd' in front of the "[version] 022-123-0-SNAPSHOT" commit
+    write 'd' in front of the "[version] 022-123-0-SNAPSHOT" commit     
     ```git push```
      
 8. Reset your feature branch
