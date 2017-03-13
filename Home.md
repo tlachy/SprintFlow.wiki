@@ -2,15 +2,23 @@
 
 SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) or [Feature brach workflow](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow).
 
-## Why?
+## REASONING
 
-Let's suppose you follow well-known [GitFlow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) or [Feature brach workflow](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow) or slightly modified version of either.
+* with higher number of developers/teams in sprint you cannot:
+     * provide resources, ENVs, databases (with prod data) for all feature branches
+     * run all the CI (continous integration) things on all the feature branches
+     * figure out during planning who will conflict with who
 
-These workflows does not provide answers to this question:
+* developers actually want to play and create mess in their feature branches and don't want CI tools to be run on them even in remotes cos they want to back up. Running the CI tools on all the "experiments" is meaningless
 
-1. **what if 2 or more programmers working on the different tasks (maybe in different teams or not) conflict during sprint?**
-2. **Where and How am I going to test feature branches especially run integration tests ?**
-Of course one solution is to have one environment per feature branch, but that might be quite overhead and you will most probably hit conflicts of 2 feature branches when 1 is already merged (which might be too late because changes in already-merged branch might be required)
+* if you develop in separate feature branches which do not connect during the sprint you hit the conflicts when it's too late - at the end of the sprint. That might ruin whole sprint or require additional commits to the develop/master branch because one of conflicting branches has already been pushed
+
+* it much better to fail-fast - hit the conflicts during sprint and not at the end of it, cos it gives you time to code-review, test and code-analyze resolved-conflicts code
+
+* when you have separated people doing merges you are actually putting the responsibility for resolving conflicts on their arms
+
+* if all developers develop in the same branch it leads to chaos (too many pushes, you cannot rewrite history, one task waits for the other when merging, clear separation of tasks missing). 
+
 
 ## SprintFlow solution
 
@@ -100,7 +108,6 @@ If you hit conflict at point **7.Do rebase on your sprint branch** you should im
 * you, him/her or both of you should change the code so that you want get conflicts and **start from point 6.**
 * join your feature branches into one and start from and **start from point 6.** or maybe create new feature branch named "feature_123_and_124"
 
-### SUMMARY
 
 
 
