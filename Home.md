@@ -1,6 +1,6 @@
 **SprintFlow** is small-scale git flow (not THE "GitFlow") handling cooperation of teams on the same project during the scrum sprint.
 
-SprintFlow can be used in the GitFlow.
+SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) or [Feature brach workflow](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow).
 
 ## Why?
 
