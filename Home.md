@@ -77,7 +77,7 @@ SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutori
     [version] 022-0-SNAPSHOT
 ```
      
-7. Do rebase on your sprint branch, fast-forward merge your feature branch to sprint branch, remove your version commit and push local sprint branch to remote
+7. Do rebase on your sprint branch, fast-forward merge your feature branch to sprint branch, remove your version commit and push local sprint branch to remote     
     ```git rebase sprint_22```      
     ```git checkout sprint_22```     
     ```git merge --ff-only feature_123```         
