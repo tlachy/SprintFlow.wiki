@@ -99,12 +99,12 @@ SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutori
 
     ```git checkout sprint_22```      
     ```git rebase -i #STARTING_COMMIT```     
-    write 'd' in front of the "feature_123" commit
-    ```git push --force```
+    write 'd' in front of the "feature_123" commit      
+    ```git push --force```      
     **GO TO THE POINT 6.**
       
 11. If all works submit the pull request of **feature_123** into **master/develop**.       
-**If have found out that you have to change your code based on code review comments go the the point 9.**
+**If have found out that you have to change your code based on code review comments go the the point 6.**
 
 
 ## CONFLICTS
