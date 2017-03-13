@@ -17,7 +17,11 @@ SprintFlow can be used inside the [GitFlow](https://www.atlassian.com/git/tutori
 
 * when you have separated people doing merges you are actually putting the responsibility for resolving conflicts on their arms
 
-* if all developers develop in the same branch it leads to chaos (too many pushes, you cannot rewrite history, one task waits for the other when merging, clear separation of tasks missing). 
+* if all developers develop in the same branch it leads to chaos (too many pushes, you cannot rewrite history, one task waits for the other when merging, clear separation of tasks missing)
+
+* when suddenly in the middle of sprint developers need hotfix it's not good idea let them cherry-picking the hotfix commit directly into their feature branches
+
+* with SprintFlow you can fast-forward merge all the one-commit feature implementation already tested together and achieve one-line history master/develop branch
 
 
 ## SprintFlow solution
@@ -109,6 +113,10 @@ If you hit conflict at point **7.Do rebase on your sprint branch** you should im
 
 * you, him/her or both of you should change the code so that you want get conflicts and **start from point 6.**
 * join your feature branches into one and start from and **start from point 6.** or maybe create new feature branch named "feature_123_and_124"
+
+## Hotfixes
+
+This workflow can nicely recover from hot-fixes suddenly (in the middle of the sprint) needed in the feature branches. Just rebase sprint branch on master/develop and then tell all to rebase their feature branches on #STARTING_COMMIT again
 
 
 
